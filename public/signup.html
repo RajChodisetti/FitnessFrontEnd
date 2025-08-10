@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+</head>
+<body>
+    <h1>Sign Up</h1>
+    <form id="signupForm">
+        <label>Email: <input type="email" id="email" required></label><br>
+        <label>Password: <input type="password" id="password" required></label><br>
+        <label>User Type: <input type="text" id="userType" required></label><br>
+        <button type="submit">Create Account</button>
+    </form>
+    <p id="message"></p>
+<script>
+async function signup(e){
+    e.preventDefault();
+    const email=document.getElementById('email').value;
+    const password=document.getElementById('password').value;
+    const userType=document.getElementById('userType').value;
+    const res=await fetch('/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,userType})});
+    const data=await res.json();
+    document.getElementById('message').textContent=data.message||res.statusText;
+}
+document.getElementById('signupForm').addEventListener('submit',signup);
+</script>
+</body>
+</html>

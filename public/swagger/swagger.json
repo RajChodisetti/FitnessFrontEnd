@@ -1,0 +1,67 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Fitness App API",
+    "title": "FitnessApp",
+    "version": "1.0"
+  },
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Authenticate user",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {"$ref": "#/definitions/LoginRequest"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "User authenticated"},
+          "400": {"description": "Invalid request"},
+          "401": {"description": "Invalid credentials"}
+        }
+      }
+    },
+    "/register": {
+      "post": {
+        "summary": "Create user",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {"$ref": "#/definitions/RegisterRequest"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "User created"},
+          "400": {"description": "Invalid request"},
+          "500": {"description": "Server error"}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "LoginRequest": {
+      "type": "object",
+      "properties": {
+        "email": {"type": "string"},
+        "password": {"type": "string"}
+      }
+    },
+    "RegisterRequest": {
+      "type": "object",
+      "properties": {
+        "email": {"type": "string"},
+        "password": {"type": "string"},
+        "userType": {"type": "string"}
+      }
+    }
+  }
+}
